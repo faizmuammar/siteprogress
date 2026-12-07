@@ -6,15 +6,15 @@ use App\Models\Project;
 use App\Models\Attendance;
 use App\Models\DailyReport;
 use App\Models\TodoItem;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        $role = session('user_role', 'owner_proyek');
+        $user = Auth::user();
+        $role = $user->role;
 
-        // Mengambil data proyek beserta relasinya menggunakan Eloquent
         $projects = Project::with(['attendances', 'dailyReports', 'todoItems'])->get();
         $myProject = Project::with(['attendances', 'dailyReports', 'todoItems'])->first();
         
@@ -23,6 +23,7 @@ class DashboardController extends Controller
         $todos = TodoItem::all();
 
         return view('home', compact(
+            'user',
             'role',
             'projects',
             'myProject',
