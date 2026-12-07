@@ -15,6 +15,7 @@ class Project extends Model
         'title',
         'client_name',
         'location',
+        'document_path',
         'progress_percentage',
         'status',
         'start_date',

@@ -2,9 +2,8 @@
 
 @section('title', 'Home Dashboard - SiteProgress')
 
-@section('content')
 @php
-    $role = session('user_role', 'owner_proyek');
+    $role = Auth::user()->role;
 @endphp
 
 <div class="space-y-8">
